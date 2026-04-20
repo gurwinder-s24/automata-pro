@@ -1,32 +1,11 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Settings2, Regex, Sun, Moon } from 'lucide-react';
 import { useAutomatonStore } from '../../store/useAutomatonStore';
 
 export function Header({ theme, onToggleTheme }) {
-  const { inputMode, setInputMode, setActiveTab, activeTab, enfa, dfa, minDfa } = useAutomatonStore();
+  const { inputMode, switchMode } = useAutomatonStore();
 
-  // Remember the last active tab for each mode so we can restore it on switch-back
-  const lastTab = useRef({ builder: 'builder', regex: 'enfa' });
-
-  const handleModeChange = (mode) => {
-    if (mode === inputMode) return; // already in this mode, no-op
-
-    // Save current tab for the mode we're leaving
-    lastTab.current[inputMode] = activeTab;
-
-    // Switch mode
-    setInputMode(mode);
-
-    // Restore the tab this mode was last on (fall back to sensible defaults)
-    const remembered = lastTab.current[mode];
-    if (mode === 'builder') {
-      setActiveTab(remembered || 'builder');
-    } else {
-      // regex mode: only restore if the tab makes sense given current state
-      const validRegexTabs = ['enfa', 'nfa', 'dfa', 'minDfa'];
-      setActiveTab(validRegexTabs.includes(remembered) ? remembered : (enfa ? 'enfa' : 'builder'));
-    }
-  };
+  const handleModeChange = (mode) => switchMode(mode);
 
   return (
     <header style={{
