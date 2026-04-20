@@ -231,7 +231,6 @@ nfa-to-dfa/
 
 > **Course:** Theory of Computation (ToC)
 > **Institution:** Indian Institute of Information Technology, Sri City (IIIT Sri City)
-> **Concepts Simulated:** Thompson's Construction · Subset Construction · Hopcroft's Minimization
 
 
 ---
