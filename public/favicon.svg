@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- q0: start state (left circle) -->
+  <circle cx="18" cy="32" r="12" stroke="#6366f1" stroke-width="2" fill="#13131a"/>
+  <!-- q1: accept state (right circle with double ring) -->
+  <circle cx="46" cy="32" r="12" stroke="#34d399" stroke-width="2" fill="#13131a"/>
+  <circle cx="46" cy="32" r="8.5" stroke="#34d399" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <!-- start arrow -->
+  <line x1="2" y1="32" x2="6" y2="32" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="4,29 7,32 4,35" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- transition arrow q0 → q1 -->
+  <line x1="30" y1="32" x2="34" y2="32" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="32,29 35,32 32,35" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- self loop on q1 -->
+  <path d="M 51 20 C 56 10 62 10 62 20 C 62 26 58 28 54 26" stroke="#34d399" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

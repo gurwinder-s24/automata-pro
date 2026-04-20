@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   DARK THEME TOKENS  (default)
+═══════════════════════════════════════════════════════════ */
+@theme {
+  /* ── Surfaces ── */
+  --color-base:      #09090b;
+  --color-surface:   #0f0f12;
+  --color-panel:     #141418;
+  --color-overlay:   #1a1a20;
+  --color-elevated:  #22222a;
+  --color-divider:   #ffffff0f;
+  --color-border:    #ffffff14;
+  --color-border-strong: #ffffff22;
+
+  /* ── Text ── */
+  --color-text-primary:   #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary:  #52525b;
+  --color-text-inverse:   #09090b;
+
+  /* ── Accent ── */
+  --color-accent:       #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-accent-muted: #6366f115;
+  --color-accent-soft:  #6366f130;
+  --color-accent-text:  #a5b4fc;
+
+  /* ── Semantic ── */
+  --color-success:       #22c55e;
+  --color-success-muted: #22c55e18;
+  --color-success-text:  #86efac;
+  --color-warning:       #f59e0b;
+  --color-warning-muted: #f59e0b18;
+  --color-warning-text:  #fcd34d;
+  --color-danger:        #ef4444;
+  --color-danger-muted:  #ef444418;
+  --color-danger-text:   #fca5a5;
+  --color-purple:        #8b5cf6;
+  --color-purple-muted:  #8b5cf618;
+  --color-purple-text:   #c4b5fd;
+
+  /* ── Graph / Node colours (dark) ── */
+  --color-node-bg:               #13131a;
+  --color-node-border:           #6366f1;
+  --color-node-text:             #a5b4fc;
+  --color-node-bg-path:          #1a1300;
+  --color-node-border-path:      #f59e0b;
+  --color-node-text-path:        #fcd34d;
+  --color-node-bg-highlight:     #160f2d;
+  --color-node-border-highlight: #8b5cf6;
+  --color-node-text-highlight:   #c4b5fd;
+  --color-node-bg-dead:          #0e0e11;
+  --color-node-border-dead:      #3f3f46;
+  --color-node-text-dead:        #52525b;
+  --color-node-glow-path:        rgba(245,158,11,0.25);
+  --color-node-glow-highlight:   rgba(139,92,246,0.25);
+
+  /* ── Edge label colours (dark) ── */
+  --color-edge-label-bg:   #11121a;
+  --color-edge-label-text: #e2e8f0;
+
+  /* ── Graph canvas dot ── */
+  --color-graph-dot: rgba(255,255,255,0.05);
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Sizing ── */
+  --radius-sm:   4px;
+  --radius:      8px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.40);
+  --shadow:     0 4px 16px rgba(0,0,0,0.50);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.60);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.70);
+  --shadow-glow-accent: 0 0 0 1px var(--color-accent-soft), 0 4px 20px var(--color-accent-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LIGHT THEME TOKENS
+   Base bg: #f0f0ec (warm off-white, the user's choice)
+   Palette: warm-neutral, low-saturation, professional
+   Inspired by: Notion, Linear, Craft
+═══════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  /* ── Surfaces (warm-neutral hierarchy) ── */
+  --color-base:      #e8e8e4;   /* graph canvas – most recessed */
+  --color-surface:   #f0f0ec;   /* main app background */
+  --color-panel:     #f7f7f3;   /* sidebar, header – elevated */
+  --color-overlay:   #ebebE7;   /* inputs, cards */
+  --color-elevated:  #e3e3df;   /* hover, selected */
+  --color-divider:   rgba(0,0,0,0.05);
+  --color-border:    rgba(0,0,0,0.09);
+  --color-border-strong: rgba(0,0,0,0.17);
+
+  /* ── Text ── */
+  --color-text-primary:   #1a1a14;   /* warm near-black */
+  --color-text-secondary: #4a4a40;
+  --color-text-tertiary:  #8a8a7e;
+  --color-text-inverse:   #f4f4f5;
+
+  /* ── Accent ── */
+  --color-accent:       #4f46e5;   /* slightly deeper indigo for light bg */
+  --color-accent-hover: #4338ca;
+  --color-accent-muted: rgba(79,70,229,0.10);
+  --color-accent-soft:  rgba(79,70,229,0.18);
+  --color-accent-text:  #4338ca;
+
+  /* ── Semantic ── */
+  --color-success:       #15803d;
+  --color-success-muted: rgba(21,128,61,0.10);
+  --color-success-text:  #166534;
+  --color-warning:       #b45309;
+  --color-warning-muted: rgba(180,83,9,0.10);
+  --color-warning-text:  #92400e;
+  --color-danger:        #dc2626;
+  --color-danger-muted:  rgba(220,38,38,0.10);
+  --color-danger-text:   #b91c1c;
+  --color-purple:        #7c3aed;
+  --color-purple-muted:  rgba(124,58,237,0.10);
+  --color-purple-text:   #6d28d9;
+
+  /* ── Graph / Node colours (light) ── */
+  --color-node-bg:               #f7f7f3;   /* matches panel – nodes "float" on canvas */
+  --color-node-border:           #4f46e5;
+  --color-node-text:             #312e81;   /* deep indigo for max contrast */
+  --color-node-bg-path:          #fefce8;   /* warm amber wash */
+  --color-node-border-path:      #d97706;
+  --color-node-text-path:        #78350f;
+  --color-node-bg-highlight:     #ede9fe;   /* light purple wash */
+  --color-node-border-highlight: #7c3aed;
+  --color-node-text-highlight:   #4c1d95;
+  --color-node-bg-dead:          #ebebE7;   /* merges with overlay */
+  --color-node-border-dead:      #a8a89e;
+  --color-node-text-dead:        #a8a89e;
+  --color-node-glow-path:        rgba(217,119,6,0.18);
+  --color-node-glow-highlight:   rgba(124,58,237,0.15);
+
+  /* ── Edge label colours (light) ── */
+  --color-edge-label-bg:   #f7f7f3;
+  --color-edge-label-text: #1a1a14;
+
+  /* ── Graph canvas dot ── */
+  --color-graph-dot: rgba(0,0,0,0.07);
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.07);
+  --shadow:     0 4px 12px rgba(0,0,0,0.09);
+  --shadow-lg:  0 8px 28px rgba(0,0,0,0.12);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.15);
+  --shadow-glow-accent: 0 0 0 1px var(--color-accent-soft), 0 4px 20px var(--color-accent-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BASE LAYER
+═══════════════════════════════════════════════════════════ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-text-primary);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REACT FLOW OVERRIDES
+═══════════════════════════════════════════════════════════ */
+.react-flow__background {
+  background: var(--color-base);
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.5;
+  transition: stroke 0.25s ease, stroke-opacity 0.25s ease;
+}
+
+.react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.react-flow__attribution { display: none; }
+.react-flow__controls    { box-shadow: none !important; }
+
+.react-flow__controls button {
+  width: 28px; height: 28px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--color-text-secondary);
+  transition: all 0.15s ease;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 2px;
+}
+.react-flow__controls button:hover {
+  background: var(--color-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong) !important;
+}
+.react-flow__controls button svg { width: 12px; height: 12px; }
+
+.react-flow__minimap {
+  background: var(--color-panel) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.react-flow__minimap-mask { fill: rgba(0,0,0,0.30); }
+[data-theme="light"] .react-flow__minimap-mask { fill: rgba(100,95,80,0.22); }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE — side panels
+═══════════════════════════════════════════════════════════ */
+.side-panel-left  { width: 300px; min-width: 220px; flex-shrink: 0; }
+.side-panel-right { width: 300px; min-width: 200px; flex-shrink: 0; }
+
+@media (max-width: 1000px) { .side-panel-right { width: 240px; min-width: 180px; } }
+@media (max-width: 860px)  { .side-panel-right { display: none; } }
+@media (max-width: 640px)  { .side-panel-left  { width: 200px; min-width: 180px; } }
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+
+/* ═══════════════════════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════════════════════ */
+.panel-border-right  { border-right:  1px solid var(--color-border); }
+.panel-border-left   { border-left:   1px solid var(--color-border); }
+.panel-border-bottom { border-bottom: 1px solid var(--color-border); }
+.panel-border-top    { border-top:    1px solid var(--color-border); }
+
+.text-primary   { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary); }
+
+.label-xs {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.mono { font-family: var(--font-mono); }
+
+.input-base {
+  width: 100%;
+  background: var(--color-overlay);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-base::placeholder { color: var(--color-text-tertiary); }
+.input-base:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════════════════════ */
+@keyframes ripple {
+  0%   { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
