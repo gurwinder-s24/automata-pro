@@ -1,5 +1,10 @@
-# Regex / NFA → ε-NFA → NFA → DFA → Min-DFA
-### Full Automata Pipeline Simulator
+# Full Automata Pipeline Simulator
+## Two Modes:
+         1. NFA → DFA → Min-DFA
+         2. Regex → ε-NFA → NFA → DFA → Min-DFA
+
+
+**Live Demo:** [https://automata-pro.vercel.app/](https://automata-pro.vercel.app/)
 
 ---
 
